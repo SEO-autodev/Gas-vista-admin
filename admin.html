@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gas Vista Admin Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin.css">
+  </head>
+  <body>
+    <main class="admin-shell">
+      <header class="admin-header">
+        <div>
+          <span class="eyebrow">Admin</span>
+          <h1>Gas Vista Responses</h1>
+          <p>Review survey submissions, read respondent feedback, and export response data.</p>
+        </div>
+        <nav class="admin-actions" aria-label="Admin actions">
+          <a class="secondary admin-link" href="index.html">Open survey</a>
+          <a class="whatsapp-link" href="https://chat.whatsapp.com/H5btGzDm8x7DbSL0P0bTEK" target="_blank" rel="noopener noreferrer">WhatsApp group</a>
+        </nav>
+      </header>
+
+      <section class="metric-grid" aria-label="Response summary">
+        <article class="metric-card">
+          <span>Total responses</span>
+          <strong id="totalResponses">0</strong>
+        </article>
+        <article class="metric-card">
+          <span>Interested buyers</span>
+          <strong id="interestedBuyers">0</strong>
+        </article>
+        <article class="metric-card">
+          <span>Top fair price</span>
+          <strong id="topPrice">-</strong>
+        </article>
+        <article class="metric-card">
+          <span>WhatsApp updates</span>
+          <strong id="whatsappUpdates">0</strong>
+        </article>
+      </section>
+
+      <section class="admin-panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Feedback</h2>
+            <p>Concerns and launch advice from respondents.</p>
+          </div>
+          <div class="filter-row" aria-label="Feedback filters">
+            <button class="filter-button active" type="button" data-filter="all">All</button>
+            <button class="filter-button" type="button" data-filter="concerns">Concerns</button>
+            <button class="filter-button" type="button" data-filter="advice">Advice</button>
+            <button class="filter-button" type="button" data-filter="business">Business users</button>
+            <button class="filter-button" type="button" data-filter="household">Households</button>
+          </div>
+        </div>
+        <div id="feedbackList" class="feedback-list"></div>
+      </section>
+
+      <section class="admin-panel">
+        <div class="panel-heading">
+          <div>
+            <h2>All Responses</h2>
+            <p>Scan key answers across submitted surveys.</p>
+          </div>
+          <label class="search-field">
+            <span>Search responses</span>
+            <input id="searchInput" type="search" placeholder="Search location, category, price, feedback">
+          </label>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Location</th>
+                <th>Category</th>
+                <th>Buy intent</th>
+                <th>Fair price</th>
+                <th>Channel</th>
+                <th>Recommend</th>
+              </tr>
+            </thead>
+            <tbody id="responsesTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="admin-panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Downloads</h2>
+            <p>Export data for Excel, Google Sheets, or reporting.</p>
+          </div>
+        </div>
+        <div class="download-grid">
+          <button class="primary" type="button" id="downloadAllCsv">Download all CSV</button>
+          <button class="secondary" type="button" id="downloadFeedbackCsv">Download feedback CSV</button>
+          <button class="secondary" type="button" id="downloadPricingCsv">Download pricing CSV</button>
+          <button class="secondary" type="button" id="downloadJson">Download JSON</button>
+        </div>
+      </section>
+
+      <section class="empty-state" id="emptyState" hidden>
+        <h2>No responses yet</h2>
+        <p>Submit a survey response in this browser, then return here to review it.</p>
+        <button class="secondary" type="button" id="loadSample">Load sample data</button>
+      </section>
+    </main>
+
+    <script src="admin.js"></script>
+  </body>
+</html>
